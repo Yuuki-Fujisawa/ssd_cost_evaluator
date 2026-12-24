@@ -1,11 +1,11 @@
 import pytest
 import rclpy
 from ssd_cost_evaluator.ssd_evaluator_node import (
-    SsdCandidate,
-    SsdEvaluatorNode,
     format_evaluation_summary,
     parse_ssd_message,
     rank_candidates,
+    SsdCandidate,
+    SsdEvaluatorNode,
 )
 from std_msgs.msg import String
 
