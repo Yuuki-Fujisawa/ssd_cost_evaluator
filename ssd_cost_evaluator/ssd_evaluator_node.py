@@ -1,3 +1,7 @@
+#!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Yuuki Fujisawa
+# SPDX-License-Identifier: BSD-3-Clause
+
 from dataclasses import dataclass
 from typing import Dict, List, Optional
 
