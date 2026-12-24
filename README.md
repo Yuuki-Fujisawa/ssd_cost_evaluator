@@ -24,7 +24,7 @@ SSDの価格（円）・容量（GB）・シーケンシャル転送速度（MB/
 ```bash
 $ mkdir -p ~/ssd_ws/src
 $ cd ~/ssd_ws/src
-$ git clone [https://github.com/Yuuki-Fujisawa/ssd_cost_evaluator.git](https://github.com/Yuuki-Fujisawa/ssd_cost_evaluator.git)
+$ git clone https://github.com/Yuuki-Fujisawa/ssd_cost_evaluator.git
 $ cd ~/ssd_ws
 $ source /opt/ros/jazzy/setup.bash
 $ colcon build --packages-select ssd_cost_evaluator

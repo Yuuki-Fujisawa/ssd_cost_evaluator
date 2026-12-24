@@ -1,16 +1,26 @@
-import pytest
-import rclpy
+#!/usr/bin/env python3
+# Copyright 2026 Yuuki Fujisawa
+#
+# Licensed under the 3-Clause BSD License.
+# SPDX-License-Identifier: BSD-3-Clause
+
+"""Unit and integration tests for ssd_evaluator_node."""
+
 from ssd_cost_evaluator.ssd_evaluator_node import (
+    SsdCandidate,
+    SsdEvaluatorNode,
     format_evaluation_summary,
     parse_ssd_message,
     rank_candidates,
-    SsdCandidate,
-    SsdEvaluatorNode,
 )
 from std_msgs.msg import String
 
+import pytest
+import rclpy
+
 
 def test_parse_ssd_message_valid():
+    """Verify valid CSV candidate strings parse into SsdCandidate."""
     cand = parse_ssd_message('  DriveA , 12000 , 1000 , 1050  ')
     assert cand is not None
     assert cand.name == 'DriveA'
@@ -33,10 +43,12 @@ def test_parse_ssd_message_valid():
     ],
 )
 def test_parse_ssd_message_invalid(bad_input):
+    """Verify malformed or non-positive candidate inputs return None."""
     assert parse_ssd_message(bad_input) is None
 
 
 def test_rank_candidates_weight_switching():
+    """Verify ranking order changes according to capacity and speed weights."""
     candidates = {
         'BulkDrive': SsdCandidate('BulkDrive', 10000.0, 2000.0, 500.0),
         'FastDrive': SsdCandidate('FastDrive', 14000.0, 1000.0, 2000.0),
@@ -52,6 +64,7 @@ def test_rank_candidates_weight_switching():
 
 
 def test_format_evaluation_summary_contains_best_picks():
+    """Verify summary string includes best overall, lowest yen/GB, and fastest SSD."""
     candidates = {
         'A': SsdCandidate('A', 8000.0, 1000.0, 600.0),
         'B': SsdCandidate('B', 15000.0, 1000.0, 2000.0),
@@ -63,6 +76,7 @@ def test_format_evaluation_summary_contains_best_picks():
 
 
 def test_ros_node_pub_sub_and_param_update():
+    """Verify topic pub/sub and candidate registration on SsdEvaluatorNode."""
     rclpy.init()
     try:
         node = SsdEvaluatorNode()

@@ -1,3 +1,11 @@
+#!/usr/bin/env python3
+# Copyright 2026 Yuuki Fujisawa
+#
+# Licensed under the BSD 3-Clause License.
+# SPDX-License-Identifier: BSD-3-Clause
+
+"""Setuptools configuration for ssd_cost_evaluator."""
+
 from setuptools import find_packages, setup
 
 package_name = 'ssd_cost_evaluator'
@@ -16,7 +24,7 @@ setup(
     maintainer='Yuuki Fujisawa',
     maintainer_email='yuuki.fujisawa@example.com',
     description='Evaluate external SSD cost performance using capacity price and transfer speed.',
-    license='MIT',
+    license='BSD-3-Clause',
     tests_require=['pytest'],
     entry_points={
         'console_scripts': [

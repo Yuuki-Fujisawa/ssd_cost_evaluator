@@ -5,7 +5,7 @@
   <version>0.1.0</version>
   <description>Evaluate external SSD cost performance using capacity price and transfer speed with ROS 2.</description>
   <maintainer email="yuuki.fujisawa@example.com">Yuuki Fujisawa</maintainer>
-  <license>MIT</license>
+  <license>BSD-3-Clause</license>
 
   <exec_depend>rclpy</exec_depend>
   <exec_depend>std_msgs</exec_depend>

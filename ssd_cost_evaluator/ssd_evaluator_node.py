@@ -1,14 +1,19 @@
 #!/usr/bin/env python3
-# SPDX-FileCopyrightText: 2026 Yuuki Fujisawa
+# Copyright 2026 Yuuki Fujisawa
+#
+# Licensed under the 3-Clause BSD License.
 # SPDX-License-Identifier: BSD-3-Clause
+
+"""Evaluate external SSD candidates by capacity price and transfer speed."""
 
 from dataclasses import dataclass
 from typing import Dict, List, Optional
 
 from rcl_interfaces.msg import SetParametersResult
-import rclpy
 from rclpy.node import Node
 from std_msgs.msg import String
+
+import rclpy
 
 
 @dataclass
@@ -140,6 +145,7 @@ class SsdEvaluatorNode(Node):
     """ROS 2 node that collects SSD specs and publishes cost-performance rankings."""
 
     def __init__(self) -> None:
+        """Initialize parameters, topics, and periodic evaluation timer."""
         super().__init__('ssd_evaluator_node')
 
         self.declare_parameter('capacity_weight', 0.7)
@@ -173,6 +179,7 @@ class SsdEvaluatorNode(Node):
         self.timer = self.create_timer(period, self._publish_summary)
 
     def _on_parameter_change(self, params) -> SetParametersResult:
+        """Validate and apply updated weight parameters."""
         new_cap = self.capacity_weight
         new_spd = self.speed_weight
 
@@ -201,6 +208,7 @@ class SsdEvaluatorNode(Node):
         return SetParametersResult(successful=True)
 
     def _on_candidate_received(self, msg: String) -> None:
+        """Parse incoming SSD candidate message and update evaluation."""
         candidate = parse_ssd_message(msg.data)
         if candidate is None:
             self.get_logger().warning(
@@ -218,18 +226,21 @@ class SsdEvaluatorNode(Node):
         self._update_and_publish_now()
 
     def _update_and_publish_now(self) -> None:
+        """Recompute summary string and publish immediately."""
         self.latest_summary = format_evaluation_summary(
             self.candidates, self.capacity_weight, self.speed_weight
         )
         self._publish_summary()
 
     def _publish_summary(self) -> None:
+        """Publish the latest evaluation summary to /best_ssd."""
         msg = String()
         msg.data = self.latest_summary
         self.publisher.publish(msg)
 
 
 def main(args=None) -> None:
+    """Run the SSD evaluator ROS 2 node."""
     rclpy.init(args=args)
     node = SsdEvaluatorNode()
     try:
