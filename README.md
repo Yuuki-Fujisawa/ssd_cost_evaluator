@@ -77,7 +77,5 @@ colcon test-result --verbose
 
 ## 著作権表示とライセンス
 
-- **著作権表示（Copyright）**：Copyright (c) 2026 藤澤 祐輝 (Yuuki Fujisawa)
-- **ライセンス**：MIT License
-
-本パッケージは MIT ライセンスのもとで公開されています。リポジトリルート（`~/ssd_ws/src/ssd_cost_evaluator/LICENSE`）のライセンス条文をご確認ください。
+- このソフトウェアパッケージは、3条項BSDライセンスの下、再頒布および使用が許可されます。
+- © 2026 Yuuki Fujisawa
