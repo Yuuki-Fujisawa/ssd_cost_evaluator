@@ -58,7 +58,7 @@ $ ros2 topic echo /best_ssd --once
 `/best_ssd` からは、登録済み候補数、現在の重み、最優秀候補、最安単価、最速候補、および順位付きの全候補情報が配信されます。
 
 ~~~text
-data: 'Total candidates: 3 | Weights (cap=0.70, spd=0.30) | Best overall: SanDisk_Extreme_2TB (score=100.0) | Lowest ¥/GB: SanDisk_Extreme_2TB (28.8 ¥/GB) | Fastest: Kingston_XS2000_4TB (2000 MB/s) || 1. SanDisk_Extreme_2TB: score=100.0, 28.8 ¥/GB, 1050 MB/s, 57556¥/2000GB / 2. WD_MyPassport_2TB: score=63.2, 30.0 ¥/GB, 1050 MB/s, 59999¥/2000GB / 3. Kingston_XS2000_4TB: score=57.1, 33.7 ¥/GB, 2000 MB/s, 134800¥/4000GB'
+data: 'Total candidates: 3 | Weights (cap=0.70, spd=0.30) | Best overall: SanDisk_Extreme_2TB (score=100.0) | Lowest ¥/GB: SanDisk_Extreme_2TB (28.8 ¥/GB) | Fastest: Kingston_XS2000_4TB (2000 MB/s) || 1. SanDisk_Extreme_2TB: score=100.0, 28.8 ¥/GB, 1050 MB/s, 57556¥/2000GB / 2. WD_MyPassport_2TB: score=73.9, 30.0 ¥/GB, 1050 MB/s, 59999¥/2000GB / 3. Kingston_XS2000_4TB: score=0.0, 33.7 ¥/GB, 2000 MB/s, 134800¥/4000GB'
 ~~~
 
 #### 実行結果の読み方
